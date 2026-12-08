@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Where Are They? — Office Check</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+    }
+
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      75% { transform: translateX(4px); }
+    }
+
+    .animate-shake {
+      animation: gentleShake 0.28s ease-in-out;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.96); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .animate-pop {
+      animation: popIn 0.22s ease-out forwards;
+    }
+
+    /* Subtle monitor scanline accent */
+    .cam-overlay {
+      background: linear-gradient(to top, rgba(15, 23, 42, 0.72) 0%, rgba(15, 23, 42, 0.15) 45%, rgba(15, 23, 42, 0.35) 100%);
+    }
+  </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col justify-between antialiased selection:bg-sky-100 selection:text-sky-900">
+
+  <!-- Top Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div>
+        <h1 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900">Where Are They? — Office Check</h1>
+        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Look at the 4 building cameras and complete the sentences with <span class="font-semibold text-slate-700">’re</span>, <span class="font-semibold text-slate-700">are</span>, or <span class="font-semibold text-slate-700">aren’t</span>.</p>
+      </div>
+
+      <!-- Score & Reset Controls -->
+      <div class="flex items-center gap-3 self-start sm:self-center shrink-0">
+        <div class="bg-slate-100 px-3.5 py-1.5 rounded-xl border border-slate-200 text-sm font-bold text-slate-800">
+          <span id="score-count" class="text-emerald-600">0</span> / <span id="total-count">8</span>
+        </div>
+        <button
+          type="button"
+          onclick="resetAll()"
+          class="px-3.5 py-1.5 rounded-xl bg-white hover:bg-slate-100 active:bg-slate-200 border border-slate-300 text-xs sm:text-sm font-semibold text-slate-700 transition cursor-pointer"
+        >
+          Reset
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8 flex-grow">
+
+    <!-- 4-Quadrant Building Camera Monitor -->
+    <section aria-label="Office Camera Monitor" class="bg-white p-3 sm:p-4 rounded-2xl border border-slate-200 shadow-sm">
+      <div class="flex items-center justify-between px-1 pb-3">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Building Monitor • Floor 2</span>
+        </div>
+        <span class="text-xs font-medium text-slate-400">4 Active Views</span>
+      </div>
+
+      <!-- 2x2 Quadrant Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+
+        <!-- CAM 01: Meeting Room — Leo & Mia -->
+        <div class="relative rounded-xl overflow-hidden border border-slate-200 bg-slate-900 aspect-[16/10] group">
+          <img
+            src="https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=900&q=80"
+            onerror="this.onerror=null;this.src='https://placehold.co/800x500/e2e8f0/1e293b?text=CAM+01:+Meeting+Room+-+Leo+%26+Mia';"
+            alt="Leo and Mia working together in the meeting room"
+            class="w-full h-full object-cover object-center"
+          />
+          <div class="cam-overlay absolute inset-0"></div>
+
+          <!-- Top Camera Tag -->
+          <div class="absolute top-3 left-3 flex items-center gap-2">
+            <span class="bg-slate-900/85 backdrop-blur-xs text-white text-[11px] font-bold tracking-wider px-2.5 py-1 rounded-md border border-white/15">
+              CAM 01
+            </span>
+            <span class="bg-sky-50/95 text-sky-900 text-xs font-semibold px-2.5 py-1 rounded-md shadow-xs">
+              Meeting Room
+            </span>
+          </div>
+
+          <!-- Bottom Subject Caption -->
+          <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between">
+            <span class="bg-white/95 text-slate-900 text-xs sm:text-sm font-bold px-3 py-1 rounded-lg shadow-xs">
+              Leo &amp; Mia
+            </span>
+            <span class="text-[11px] font-semibold text-emerald-300 bg-slate-900/75 px-2 py-0.5 rounded-md">
+              2 people
+            </span>
+          </div>
+        </div>
+
+        <!-- CAM 02: Coffee Area — You & Nora -->
+        <div class="relative rounded-xl overflow-hidden border border-slate-200 bg-slate-900 aspect-[16/10] group">
+          <img
+            src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80"
+            onerror="this.onerror=null;this.src='https://placehold.co/800x500/e2e8f0/1e293b?text=CAM+02:+Coffee+Area+-+You+%26+Nora';"
+            alt="You and Nora talking in the coffee area"
+            class="w-full h-full object-cover object-center"
+          />
+          <div class="cam-overlay absolute inset-0"></div>
+
+          <!-- Top Camera Tag -->
+          <div class="absolute top-3 left-3 flex items-center gap-2">
+            <span class="bg-slate-900/85 backdrop-blur-xs text-white text-[11px] font-bold tracking-wider px-2.5 py-1 rounded-md border border-white/15">
+              CAM 02
+            </span>
+            <span class="bg-amber-50/95 text-amber-900 text-xs font-semibold px-2.5 py-1 rounded-md shadow-xs">
+              Coffee Area
+            </span>
+          </div>
+
+          <!-- Bottom Subject Caption -->
+          <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between">
+            <span class="bg-emerald-50 text-emerald-950 border border-emerald-300 text-xs sm:text-sm font-bold px-3 py-1 rounded-lg shadow-xs">
+              You &amp; Nora (We)
+            </span>
+            <span class="text-[11px] font-semibold text-emerald-300 bg-slate-900/75 px-2 py-0.5 rounded-md">
+              2 people
+            </span>
+          </div>
+        </div>
+
+        <!-- CAM 03: Storage Room — Empty -->
+        <div class="relative rounded-xl overflow-hidden border border-slate-200 bg-slate-900 aspect-[16/10] group">
+          <img
+            src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=80"
+            onerror="this.onerror=null;this.src='https://placehold.co/800x500/e2e8f0/1e293b?text=CAM+03:+Storage+Room+-+Empty';"
+            alt="Empty office storage room with shelves and boxes"
+            class="w-full h-full object-cover object-center"
+          />
+          <div class="cam-overlay absolute inset-0"></div>
+
+          <!-- Top Camera Tag -->
+          <div class="absolute top-3 left-3 flex items-center gap-2">
+            <span class="bg-slate-900/85 backdrop-blur-xs text-white text-[11px] font-bold tracking-wider px-2.5 py-1 rounded-md border border-white/15">
+              CAM 03
+            </span>
+            <span class="bg-slate-100/95 text-slate-800 text-xs font-semibold px-2.5 py-1 rounded-md shadow-xs">
+              Storage Room
+            </span>
+          </div>
+
+          <!-- Bottom Subject Caption -->
+          <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between">
+            <span class="bg-white/90 text-slate-600 text-xs sm:text-sm font-semibold px-3 py-1 rounded-lg shadow-xs">
+              Empty
+            </span>
+            <span class="text-[11px] font-semibold text-slate-300 bg-slate-900/75 px-2 py-0.5 rounded-md">
+              0 people
+            </span>
+          </div>
+        </div>
+
+        <!-- CAM 04: Design Studio — Empty -->
+        <div class="relative rounded-xl overflow-hidden border border-slate-200 bg-slate-900 aspect-[16/10] group">
+          <img
+            src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80"
+            onerror="this.onerror=null;this.src='https://placehold.co/800x500/e2e8f0/1e293b?text=CAM+04:+Design+Studio+-+Empty';"
+            alt="Empty modern design studio with desks and monitors"
+            class="w-full h-full object-cover object-center"
+          />
+          <div class="cam-overlay absolute inset-0"></div>
+
+          <!-- Top Camera Tag -->
+          <div class="absolute top-3 left-3 flex items-center gap-2">
+            <span class="bg-slate-900/85 backdrop-blur-xs text-white text-[11px] font-bold tracking-wider px-2.5 py-1 rounded-md border border-white/15">
+              CAM 04
+            </span>
+            <span class="bg-emerald-50/95 text-emerald-900 text-xs font-semibold px-2.5 py-1 rounded-md shadow-xs">
+              Design Studio
+            </span>
+          </div>
+
+          <!-- Bottom Subject Caption -->
+          <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between">
+            <span class="bg-white/90 text-slate-600 text-xs sm:text-sm font-semibold px-3 py-1 rounded-lg shadow-xs">
+              Empty
+            </span>
+            <span class="text-[11px] font-semibold text-slate-300 bg-slate-900/75 px-2 py-0.5 rounded-md">
+              0 people
+            </span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Completion Banner -->
+    <div id="completion-banner" class="hidden animate-pop bg-emerald-50 border border-emerald-200 text-emerald-950 rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3 text-center sm:text-left">
+        <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+          </svg>
+        </div>
+        <div>
+          <h2 class="text-base sm:text-lg font-bold">All 8 checks complete!</h2>
+          <p class="text-xs sm:text-sm text-emerald-700">Every camera location matches.</p>
+        </div>
+      </div>
+      <button
+        type="button"
+        onclick="resetAll()"
+        class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition cursor-pointer shrink-0"
+      >
+        Practice Again
+      </button>
+    </div>
+
+    <!-- Interactive Sentences (8 Brand-New Camera-Based Items) -->
+    <section aria-label="Camera Check Sentences" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+      <!-- Item 1 -->
+      <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-2xs flex flex-col justify-between gap-3">
+        <div class="flex items-start justify-between gap-2">
+          <p class="text-base sm:text-[17px] leading-relaxed font-medium text-slate-800">
+            <span class="inline-block w-6 text-xs font-bold text-slate-400">1.</span>
+            Leo and Mia aren’t in the coffee area. They
+            <span id="slot-1" class="inline-flex items-center justify-center min-w-[70px] px-2.5 py-0.5 mx-1 rounded-lg border-2 border-dashed border-slate-300 bg-slate-50 text-slate-400 font-bold">_____</span>
+            in the meeting room.
+          </p>
+          <span id="badge-1" class="hidden text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 shrink-0">✓</span>
+        </div>
+        <div id="options-1" class="grid grid-cols-3 gap-2 pt-1">
+          <button type="button" onclick="checkAnswer(1, &quot;'re&quot;, this)" class="py-2 px-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 hover:border-slate-300 font-bold text-sm text-slate-800 transition cursor-pointer">’re</button>
+          <button type="button" onclick="checkAnswer(1, &quot;are&quot;, this)" class="py-2 px-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 hover:border-slate-300 font-bold text-sm text-slate-800 transition cursor-pointer">are</button>
+          <button type="button" onclick="checkAnswer(1, &quot;aren't&quot;, this)" class="py-2 px-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 hover:border-slate-300 font-bold text-sm text-slate-800 transition cursor-pointer">aren’t</button>
+        </div>
+      </div>
+
+      <!-- Item 2 -->
+      <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-2xs flex flex-col justify-between gap-3">
+        <div class="flex items-start justify-between gap-2">
+          <p class="text-base sm:text-[17px] leading-relaxed font-medium text-slate-800">
+            <span class="inline-block w-6 text-xs font-bold text-slate-400">2.</span>
+            We’re in the coffee area. We
+            <span id="slot-2" class="inline-flex items-center justify-center min-w-[70px] px-2.5 py-0.5 mx-1 rounded-lg border-2 border-dashed border-slate-300 bg-slate-50 text-slate-400 font-bold">_____</span>
+            in the storage room.
+          </p>
+          <span id="badge-2" class="hidden text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 shrink-0">✓</span>
+        </div>
+        <div id="options-2" class="grid grid-cols-3 gap-2 pt-1">
+          <button type="button" onclick="checkAnswer(2, &quot;'re&quot;, this)" class="py-2 px-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 hover:border-slate-300 font-bold text-sm text-slate-800 transition cursor-pointer">’re</button>
+          <button type="button" onclick="checkAnswer(2, &quot;are&quot;, this)" class="py-2 px-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 hover:border-slate-300 font-bold text-sm text-slate-800 transition cursor-pointer">are</button>
+          <button type="button" onclick="checkAnswer(2, &quot;aren't&quot;, this)" class="py-2 px-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 hover:border-slate-300 font-bold text-sm text-slate-800 transition cursor-pointer">aren’t</button>
+        </div>
+      </div>
+
+      <!-- Item 3 -->
+      <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-2xs flex flex-col justify-between gap-3">
+        <div class="flex items-start justify-between gap-2">
+          <p class="text-base sm:text-[17px] leading-relaxed font-medium text-slate-800">
+            <span class="inline-block w-6 text-xs font-bold text-slate-400">3.</span>
+            <span id="slot-3" class="inline-flex items-center justify-center min-w-[66px] px-2.5 py-0.5 mr-1 rounded-lg border-2 border-dashed border-slate-300 bg-slate-50 text-slate-400 font-bold">____</span>
+            Leo and Mia in the meeting room?
+          </p>
+          <span id="badge-3" class="hidden text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 shrink-0">✓</span>
+        </div>
+        <div id="options-3" class="grid grid-cols-3 gap-2 pt-1">
+          <button type="button" onclick="checkAnswer(3, &quot;Are&quot;, this)" class="py-2 px-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 hover:border-slate-300 font-bold text-sm text-slate-800 transition cursor-pointer">Are</button>
+          <button type="button" onclick="checkAnswer(3, &quot;'re&quot;, this)" class="py-2 px-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 hover:border-slate-300 font-bold text-sm text-slate-800 transition cursor-pointer">’re</button>
+          <button type="button" onclick="checkAnswer(3, &quot;Aren't&quot;, this)" class="py-2 px-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 hover:border-slate-300 font-bold text-sm text-slate-800 transition cursor-pointer">Aren’t</button>
+        </div>
+      </div>
+
+      <!-- Item 4 -->
+      <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-2xs flex flex-col justify-between gap-3">
+        <div class="flex items-start justify-between gap-2">
+          <p class="text-base sm:text-[17px] leading-relaxed font-medium text-slate-800">
+            <span class="inline-block w-6 text-xs font-bold text-slate-400">4.</span>
+            Yes, they
+            <span id="slot-4" class="inline-flex items-center justify-center min-w-[70px] px-2.5 py-0.5 ml-1 rounded-lg border-2 border-dashed border-slate-300 bg-slate-50 text-slate-400 font-bold">_____</span>.
+          </p>
+          <span id="badge-4" class="hidden text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 shrink-0">✓</span>
+        </div>
+        <div id="options-4" class="grid grid-cols-3 gap-2 pt-1">
+          <button type="button" onclick="checkAnswer(4, &quot;'re&quot;, this)" class="py-2 px-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 hover:border-slate-300 font-bold text-sm text-slate-800 transition cursor-pointer">’re</button>
+          <button type="button" onclick="checkAnswer(4, &quot;are&quot;, this)" class="py-2 px-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 hover:border-slate-300 font-bold text-sm text-slate-800 transition cursor-pointer">are</button>
+          <button type="button" onclick="checkAnswer(4, &quot;aren't&quot;, this)" class="py-2 px-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 hover:border-slate-300 font-bold text-sm text-slate-800 transition cursor-pointer">aren’t</button>
+        </div>
+      </div>
+
+      <!-- Item 5 -->
+      <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-2xs flex flex-col justify-between gap-3">
+        <div class="flex items-start justify-between gap-2">
+          <p class="text-base sm:text-[17px] leading-relaxed font-medium text-slate-800">
+            <span class="inline-block w-6 text-xs font-bold text-slate-400">5.</span>
+            <span id="slot-5" class="inline-flex items-center justify-center min-w-[66px] px-2.5 py-0.5 mr-1 rounded-lg border-2 border-dashed border-slate-300 bg-slate-50 text-slate-400 font-bold">____</span>
+            they in the design studio?
+          </p>
+          <span id="badge-5" class="hidden text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 shrink-0">✓</span>
+        </div>
+        <div id="options-5" class="grid grid-cols-3 gap-2 pt-1">
+          <button type="button" onclick="checkAnswer(5, &quot;Are&quot;, this)" class="py-2 px-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 hover:border-slate-300 font-bold text-sm text-slate-800 transition cursor-pointer">Are</button>
+          <button type="button" onclick="checkAnswer(5, &quot;'re&quot;, this)" class="py-2 px-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 hover:border-slate-300 font-bold text-sm text-slate-800 transition cursor-pointer">’re</button>
+          <button type="button" onclick="checkAnswer(5, &quot;Aren't&quot;, this)" class="py-2 px-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 hover:border-slate-300 font-bold text-sm text-slate-800 transition cursor-pointer">Aren’t</button>
+        </div>
+      </div>
+
+      <!-- Item 6 -->
+      <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-2xs flex flex-col justify-between gap-3">
+        <div class="flex items-start justify-between gap-2">
+          <p class="text-base sm:text-[17px] leading-relaxed font-medium text-slate-800">
+            <span class="inline-block w-6 text-xs font-bold text-slate-400">6.</span>
+            No, they
+            <span id="slot-6" class="inline-flex items-center justify-center min-w-[70px] px-2.5 py-0.5 ml-1 rounded-lg border-2 border-dashed border-slate-300 bg-slate-50 text-slate-400 font-bold">_____</span>.
+          </p>
+          <span id="badge-6" class="hidden text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 shrink-0">✓</span>
+        </div>
+        <div id="options-6" class="grid grid-cols-3 gap-2 pt-1">
+          <button type="button" onclick="checkAnswer(6, &quot;'re&quot;, this)" class="py-2 px-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 hover:border-slate-300 font-bold text-sm text-slate-800 transition cursor-pointer">’re</button>
+          <button type="button" onclick="checkAnswer(6, &quot;are&quot;, this)" class="py-2 px-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 hover:border-slate-300 font-bold text-sm text-slate-800 transition cursor-pointer">are</button>
+          <button type="button" onclick="checkAnswer(6, &quot;aren't&quot;, this)" class="py-2 px-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 hover:border-slate-300 font-bold text-sm text-slate-800 transition cursor-pointer">aren’t</button>
+        </div>
+      </div>
+
+      <!-- Item 7 -->
+      <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-2xs flex flex-col justify-between gap-3">
+        <div class="flex items-start justify-between gap-2">
+          <p class="text-base sm:text-[17px] leading-relaxed font-medium text-slate-800">
+            <span class="inline-block w-6 text-xs font-bold text-slate-400">7.</span>
+            <span id="slot-7" class="inline-flex items-center justify-center min-w-[66px] px-2.5 py-0.5 mr-1 rounded-lg border-2 border-dashed border-slate-300 bg-slate-50 text-slate-400 font-bold">____</span>
+            we in the storage room?
+          </p>
+          <span id="badge-7" class="hidden text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 shrink-0">✓</span>
+        </div>
+        <div id="options-7" class="grid grid-cols-3 gap-2 pt-1">
+          <button type="button" onclick="checkAnswer(7, &quot;Are&quot;, this)" class="py-2 px-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 hover:border-slate-300 font-bold text-sm text-slate-800 transition cursor-pointer">Are</button>
+          <button type="button" onclick="checkAnswer(7, &quot;'re&quot;, this)" class="py-2 px-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 hover:border-slate-300 font-bold text-sm text-slate-800 transition cursor-pointer">’re</button>
+          <button type="button" onclick="checkAnswer(7, &quot;Aren't&quot;, this)" class="py-2 px-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 hover:border-slate-300 font-bold text-sm text-slate-800 transition cursor-pointer">Aren’t</button>
+        </div>
+      </div>
+
+      <!-- Item 8 -->
+      <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-2xs flex flex-col justify-between gap-3">
+        <div class="flex items-start justify-between gap-2">
+          <p class="text-base sm:text-[17px] leading-relaxed font-medium text-slate-800">
+            <span class="inline-block w-6 text-xs font-bold text-slate-400">8.</span>
+            No, we
+            <span id="slot-8" class="inline-flex items-center justify-center min-w-[70px] px-2.5 py-0.5 ml-1 rounded-lg border-2 border-dashed border-slate-300 bg-slate-50 text-slate-400 font-bold">_____</span>.
+          </p>
+          <span id="badge-8" class="hidden text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 shrink-0">✓</span>
+        </div>
+        <div id="options-8" class="grid grid-cols-3 gap-2 pt-1">
+          <button type="button" onclick="checkAnswer(8, &quot;'re&quot;, this)" class="py-2 px-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 hover:border-slate-300 font-bold text-sm text-slate-800 transition cursor-pointer">’re</button>
+          <button type="button" onclick="checkAnswer(8, &quot;are&quot;, this)" class="py-2 px-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 hover:border-slate-300 font-bold text-sm text-slate-800 transition cursor-pointer">are</button>
+          <button type="button" onclick="checkAnswer(8, &quot;aren't&quot;, this)" class="py-2 px-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 hover:border-slate-300 font-bold text-sm text-slate-800 transition cursor-pointer">aren’t</button>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-8">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-center text-xs sm:text-sm text-slate-600">
+      <span class="font-semibold">Teacher Verónica Hermida</span>
+    </div>
+  </footer>
+
+  <!-- Interactive Verification Logic -->
+  <script>
+    const ANSWER_KEY = {
+      1: "'re",
+      2: "aren't",
+      3: "Are",
+      4: "are",
+      5: "Are",
+      6: "aren't",
+      7: "Are",
+      8: "aren't"
+    };
+
+    const solvedItems = new Set();
+
+    function checkAnswer(itemId, selectedValue, btnElement) {
+      try {
+        if (solvedItems.has(itemId)) return;
+
+        const correctValue = ANSWER_KEY[itemId];
+        const slotEl = document.getElementById(`slot-${itemId}`);
+        const badgeEl = document.getElementById(`badge-${itemId}`);
+        const optionsContainer = document.getElementById(`options-${itemId}`);
+
+        if (selectedValue === correctValue) {
+          solvedItems.add(itemId);
+
+          const displayWord = selectedValue.replace("'", "’");
+          slotEl.textContent = displayWord;
+          slotEl.className =
+            "inline-flex items-center justify-center min-w-[66px] px-2.5 py-0.5 mx-1 rounded-lg border-2 border-emerald-500 bg-emerald-100 text-emerald-900 font-extrabold transition animate-pop";
+
+          if (badgeEl) {
+            badgeEl.classList.remove("hidden");
+          }
+
+          const buttons = optionsContainer.querySelectorAll("button");
+          buttons.forEach((b) => {
+            b.disabled = true;
+            b.classList.remove("hover:bg-slate-100", "hover:border-slate-300", "cursor-pointer");
+            if (b === btnElement) {
+              b.className =
+                "py-2 px-2.5 rounded-xl border-2 border-emerald-600 bg-emerald-600 text-white font-extrabold text-sm shadow-2xs";
+            } else {
+              b.className =
+                "py-2 px-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-300 font-semibold text-sm opacity-50";
+            }
+          });
+
+          updateScore();
+        } else {
+          btnElement.classList.remove("animate-shake");
+          void btnElement.offsetWidth;
+          btnElement.classList.add("animate-shake", "border-rose-400", "bg-rose-50", "text-rose-700");
+
+          setTimeout(() => {
+            btnElement.classList.remove("border-rose-400", "bg-rose-50", "text-rose-700");
+          }, 600);
+        }
+      } catch (err) {
+        console.error("Verification error:", err);
+      }
+    }
+
+    function updateScore() {
+      const count = solvedItems.size;
+      const total = Object.keys(ANSWER_KEY).length;
+      document.getElementById("score-count").textContent = count;
+
+      const banner = document.getElementById("completion-banner");
+      if (count === total) {
+        banner.classList.remove("hidden");
+        banner.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      } else {
+        banner.classList.add("hidden");
+      }
+    }
+
+    function resetAll() {
+      solvedItems.clear();
+      updateScore();
+
+      for (let i = 1; i <= 8; i++) {
+        const slotEl = document.getElementById(`slot-${i}`);
+        const badgeEl = document.getElementById(`badge-${i}`);
+        const optionsContainer = document.getElementById(`options-${i}`);
+
+        if (slotEl) {
+          slotEl.textContent = [3, 5, 7].includes(i) ? "____" : "_____";
+          slotEl.className =
+            "inline-flex items-center justify-center min-w-[68px] px-2.5 py-0.5 mx-1 rounded-lg border-2 border-dashed border-slate-300 bg-slate-50 text-slate-400 font-bold transition";
+        }
+
+        if (badgeEl) {
+          badgeEl.classList.add("hidden");
+        }
+
+        if (optionsContainer) {
+          const buttons = optionsContainer.querySelectorAll("button");
+          buttons.forEach((b) => {
+            b.disabled = false;
+            b.className =
+              "py-2 px-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 hover:border-slate-300 font-bold text-sm text-slate-800 transition cursor-pointer";
+          });
+        }
+      }
+    }
+  </script>
+</body>
+</html>
